@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OpenLang — English &amp; French API Translator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="desktop-stage">
+    <div class="app-shell">
+      <!-- Serene night-sky / peach-sunrise SVG scene -->
+      <div class="scene scene-dark" aria-hidden="true">
+        <div class="aurora aurora-a"></div>
+        <div class="aurora aurora-b"></div>
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" fill="none">
+          <defs>
+            <linearGradient id="flask-aurora-1" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#26F2A2" stop-opacity="0.48" />
+              <stop offset="44%" stop-color="#10B981" stop-opacity="0.32" />
+              <stop offset="76%" stop-color="#2DD4BF" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#020407" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="flask-aurora-2" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.38" />
+              <stop offset="48%" stop-color="#00F5A0" stop-opacity="0.26" />
+              <stop offset="100%" stop-color="#020407" stop-opacity="0" />
+            </linearGradient>
+            <filter id="flask-aurora-blur" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="22" />
+            </filter>
+          </defs>
+          <path d="M-80 430 Q180 230 430 340 T960 220 T1520 320 L1520 10 Q1000 -20 520 110 T-80 75 Z" fill="url(#flask-aurora-1)" filter="url(#flask-aurora-blur)" class="aurora-wave" />
+          <path d="M-60 495 Q240 295 570 390 T1120 265 T1520 365 L1520 95 Q1060 60 610 170 T-60 155 Z" fill="url(#flask-aurora-2)" filter="url(#flask-aurora-blur)" class="aurora-wave" />
+          <circle cx="110" cy="92" r="1.8" fill="#FFFFFF" fill-opacity="0.7" />
+          <circle cx="326" cy="70" r="1.5" fill="#A7F3D0" fill-opacity="0.6" />
+          <circle cx="562" cy="58" r="1.6" fill="#FFFFFF" fill-opacity="0.52" />
+          <circle cx="812" cy="64" r="1.6" fill="#6EE7B7" fill-opacity="0.58" />
+          <circle cx="1068" cy="78" r="1.8" fill="#FFFFFF" fill-opacity="0.7" />
+          <circle cx="1328" cy="96" r="1.6" fill="#FFFFFF" fill-opacity="0.64" />
+          <g transform="translate(1210, 148)">
+            <circle cx="0" cy="0" r="46" fill="#FFFFFF" fill-opacity="0.94" />
+            <circle cx="18" cy="-10" r="39" fill="#071216" />
+          </g>
+          <path d="M0 618 L142 522 L286 588 L468 488 L644 574 L812 496 L1018 584 L1196 476 L1342 558 L1440 508 L1440 900 L0 900 Z" fill="#0D191E" fill-opacity="0.88" />
+          <path d="M0 676 L184 592 L352 652 L548 576 L748 648 L956 566 L1164 646 L1312 586 L1440 638 L1440 900 L0 900 Z" fill="#070B11" fill-opacity="0.96" />
+          <path d="M0 734 Q240 684 520 726 T1040 718 T1440 708 L1440 900 L0 900 Z" fill="#020306" />
+        </svg>
+      </div>
+      <div class="scene scene-light" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" fill="none">
+          <g transform="translate(1210, 148)">
+            <circle cx="0" cy="0" r="68" fill="#FFA586" fill-opacity="0.32" />
+            <circle cx="0" cy="0" r="54" fill="#FFFFFF" fill-opacity="0.55" />
+            <circle cx="0" cy="0" r="46" fill="#FFA586" fill-opacity="0.95" />
+          </g>
+          <g stroke="#541A2E" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.55">
+            <path d="M1082 198 Q1091 188 1100 198 Q1109 188 1118 198" />
+            <path d="M1126 164 Q1133 156 1140 164 Q1147 156 1154 164" />
+            <path d="M622 452 Q631 442 640 452 Q649 442 658 452" />
+          </g>
+          <path d="M0 612 L182 528 L382 588 L592 504 L824 584 L1038 512 L1242 578 L1440 520 L1440 900 L0 900 Z" fill="#B51A2B" fill-opacity="0.2" />
+          <path d="M0 662 L212 578 L428 640 L664 562 L898 636 L1124 566 L1328 628 L1440 594 L1440 900 L0 900 Z" fill="#541A2E" fill-opacity="0.34" />
+          <path d="M0 704 Q280 644 588 696 T1168 684 T1440 676 L1440 900 L0 900 Z" fill="#242F49" fill-opacity="0.92" />
+          <path d="M0 748 Q280 700 620 742 T1440 726 L1440 900 L0 900 Z" fill="#161E2F" />
+        </svg>
+      </div>
+
+      <header class="app-header">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" />
+            <rect x="6.5" y="7" width="13.5" height="13.5" rx="3.2" fill="#FFFFFF" />
+            <path d="M13.25 10.6 L10.2 17.2 M13.25 10.6 L16.3 17.2 M11.2 15.1 H15.3" stroke="#000000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <rect x="16" y="15.5" width="13.5" height="13.5" rx="3.2" fill="#000000" stroke="#FFFFFF" stroke-width="1.5" />
+            <path d="M22.75 18.8 V20.3 M19.6 20.6 H25.9 M24.4 20.6 C23.9 23 22.3 24.9 19.9 26 M21 22.3 C21.9 23.8 23.4 25.1 25.6 26" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+          <span class="brand-name">OpenLang</span>
+        </div>
+        <div class="theme-toggle" role="group" aria-label="Theme mode">
+          <button id="header-day-btn" type="button">Day</button>
+          <button id="header-night-btn" type="button" class="active">Night</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="hero-intro">
+          <h1>Language should never stop connection</h1>
+          <p>Bringing people closer across English and French — fast, clear, and powered by live translation API.</p>
+        </div>
+
+        <!-- Language selector row -->
+        <div class="lang-row">
+          <div class="lang-pill glass-card">
+            <span id="source-flag" class="flag"></span>
+            <span id="source-label">English</span>
+          </div>
+          <button id="swap-btn" class="swap-btn" type="button" aria-label="Swap languages">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 2l4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+              <path d="M7 22l-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" />
+            </svg>
+          </button>
+          <div class="lang-pill glass-card">
+            <span id="target-flag" class="flag"></span>
+            <span id="target-label">French</span>
+          </div>
+        </div>
+
+        <!-- TAB: TEXT -->
+        <main>
+          <section id="tab-text" class="tab-panel active">
+            <div class="glass-card card">
+              <textarea id="input-text" rows="4" placeholder="Have something to translate?" aria-label="Text to translate"></textarea>
+              <div class="card-footer">
+                <span id="word-counter" class="word-counter">0/100 words</span>
+                <div class="icon-actions">
+                  <button id="clear-btn" class="icon-btn" type="button" aria-label="Clear text">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                      <path d="M10 11v6" /><path d="M14 11v6" />
+                    </svg>
+                  </button>
+                  <button id="speak-input-btn" class="icon-btn" type="button" aria-label="Read input aloud">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="translate-row">
+              <button id="translate-btn" class="btn-translate" type="button">
+                <span id="translate-spinner" class="spinner hidden" aria-hidden="true"></span>
+                <span id="translate-label">Translate</span>
+                <svg id="translate-arrow" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="glass-card card output-card">
+              <p id="output-text" class="output-placeholder">Your translation will appear here.</p>
+              <div class="card-footer end">
+                <div class="icon-actions">
+                  <button id="copy-btn" class="icon-btn" type="button" aria-label="Copy translation">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                  </button>
+                  <button id="speak-output-btn" class="icon-btn" type="button" aria-label="Read translation aloud">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB: CAMERA -->
+          <section id="tab-camera" class="tab-panel">
+            <div class="glass-card card center-stack">
+              <img id="camera-preview" class="camera-preview hidden" alt="Selected photo preview" />
+              <div id="camera-placeholder" class="camera-circle">
+                <svg viewBox="0 0 24 24" width="38" height="38" stroke="currentColor" stroke-width="1.8" fill="none">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+              </div>
+              <h2>Scan printed text</h2>
+              <p class="muted-text">Take or upload a photo to extract text using OCR API or edit below before translating.</p>
+              <input id="camera-input" type="file" accept="image/*" capture="environment" hidden />
+              <button id="camera-trigger-btn" class="btn-translate" type="button">Take or upload photo</button>
+              <p id="ocr-status" class="status-text"></p>
+            </div>
+            <div class="glass-card card">
+              <textarea id="ocr-text" rows="3" placeholder="Extracted text appears here..." aria-label="Extracted text"></textarea>
+              <button id="ocr-translate-btn" class="btn-translate full-width" type="button">Translate extracted text</button>
+            </div>
+          </section>
+
+          <!-- TAB: VOICE -->
+          <section id="tab-voice" class="tab-panel">
+            <div class="glass-card card voice-card">
+              <h2 id="voice-heading">Speak in English</h2>
+              <p id="voice-hint" class="muted-text">Tap the mic, speak, and it will fill your input and translate automatically.</p>
+              <div class="mic-wrap">
+                <span class="mic-ring" id="mic-ring-1"></span>
+                <span class="mic-ring delay" id="mic-ring-2"></span>
+                <button id="mic-btn" class="mic-btn" type="button" aria-label="Start voice input">
+                  <svg viewBox="0 0 24 24" width="34" height="34" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="23" />
+                    <line x1="8" y1="23" x2="16" y2="23" />
+                  </svg>
+                </button>
+              </div>
+              <p id="voice-transcript" class="transcript-box hidden"></p>
+            </div>
+          </section>
+
+          <!-- TAB: SETTINGS -->
+          <section id="tab-settings" class="tab-panel">
+            <div class="glass-card setting-row">
+              <div>
+                <h3>Translation API</h3>
+                <p id="api-provider-label" class="muted-text">Live MyMemory API</p>
+              </div>
+              <span class="api-badge">API mode: ON</span>
+            </div>
+
+            <div class="glass-card setting-row">
+              <div>
+                <h3>Theme</h3>
+                <p class="muted-text">Night sky or peach sunrise</p>
+              </div>
+              <div class="theme-toggle">
+                <button id="theme-day-btn" type="button">Day</button>
+                <button id="theme-night-btn" type="button" class="active">Night</button>
+              </div>
+            </div>
+
+            <div class="glass-card card">
+              <div class="setting-row-inline">
+                <h3>Speech speed</h3>
+                <span id="speed-value" class="accent-text">1.0×</span>
+              </div>
+              <input id="speed-slider" class="speed-slider" type="range" min="0.5" max="1.5" step="0.1" value="1.0" />
+              <div class="slider-labels">
+                <span>0.5× Slower</span>
+                <span>1.0× Normal</span>
+                <span>1.5× Faster</span>
+              </div>
+            </div>
+
+            <div class="glass-card card">
+              <h3>Supported languages</h3>
+              <ul id="installed-languages" class="lang-list">
+                <li class="muted-text">Checking API languages...</li>
+              </ul>
+            </div>
+
+            <p class="creator-credit">created by palpandi</p>
+          </section>
+        </main>
+      </div>
+
+      <!-- Toast message -->
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Bottom tab navigation -->
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-tab="text" type="button">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+            <polyline points="4 7 4 4 20 4 20 7" /><line x1="9" y1="20" x2="15" y2="20" /><line x1="12" y1="4" x2="12" y2="20" />
+          </svg>
+          <span>Text</span>
+          <i class="active-dot"></i>
+        </button>
+        <button class="nav-btn" data-tab="camera" type="button">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+          <span>Camera</span>
+          <i class="active-dot"></i>
+        </button>
+        <button class="nav-btn" data-tab="voice" type="button">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="23" />
+          </svg>
+          <span>Voice</span>
+          <i class="active-dot"></i>
+        </button>
+        <button class="nav-btn" data-tab="settings" type="button">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Settings</span>
+          <i class="active-dot"></i>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Offline Translator",
+  "description": "Calm offline English and French translator with text, camera OCR, voice input, speech playback, and day/night themes.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
